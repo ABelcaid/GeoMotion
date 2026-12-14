@@ -1,0 +1,13 @@
+{
+  "title":"Mount Fuji from orbit",
+  "seconds":12,
+  "center":[138.728,35.361],
+  "sources":["https://volcano.si.edu/volcano.cfm?vn=283030"],
+  "camera":[[0,133,31,17200,-15,0],[2,138,35,2600,-8,0],[4,138.728,35.361,205,0,8],[7,138.728,35.361,65,12,25],[10,138.728,35.361,45,30,36],[12,138.728,35.361,50,45,40]],
+  "shots":[
+    {"at":0,"heading":"JAPAN","say":"From orbit, Japan curves across the Pacific.","caption":["Japan from *orbit"]},
+    {"at":3,"say":"Look closer at the island of Honshu.","caption":["Look closer at","*Honshu."],"labels":[["MOUNT FUJI",138.728,35.361]]},
+    {"at":6,"say":"Mount Fuji rises three thousand seven hundred and seventy-six meters above sea level.","caption":["*Mount *Fuji","3,776 meters","above sea level."]},
+    {"at":10,"say":"It's a volcano.","caption":["It's a *volcano."]}
+  ]
+}

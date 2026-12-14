@@ -1,0 +1,10 @@
+# Gemini narration
+
+Before the first live synthesis, check [Google's TTS guide](https://ai.google.dev/gemini-api/docs/speech-generation) and [the generateContent VoiceConfig schema](https://ai.google.dev/api/generate-content). The stored custom ID belongs in `generationConfig.speechConfig.voiceConfig.voice`. A preset's `prebuiltVoiceConfig.voiceName` is a different field. If the contract changes, update and dry-test before a paid request.
+
+Use the user's designated ID in the film's ignored `.env` as `GEMINI_VOICE_ID`. The user supplies `GEMINI_API_KEY` privately in that file as a literal unquoted value. Never paste it into chat, use it for other calls or point to another project's .env. Configure keys only in the film folder, outside the skill. Use curl through the provided helper for the fixed `gemini-3.8-flash-tts` endpoint. It sends only plain `voiceover.txt` without prompts, tone, tags or directions.
+
+1. Validate the finished script with `bash "$SKILL/scripts/voice.sh" --dry-run`. This does not contact Gemini.
+2. When the user has authorized generating a paid Gemini voiceover for this project, run `bash "$SKILL/scripts/voice.sh" --take1` once, with network access. Do not run it merely to test the skill. Each request costs money. Never repeat after a timeout, transport failure or error. Show the sanitized error and stop the API workflow. Never delete an attempt marker to bypass this limit.
+3. Check duration and words per second printed by the helper, compare the transcript and timing to the shots, and retain the original dated WAV. Unary responses normally contain WAV bytes. Raw PCM is supported at 24 kHz, mono, signed 16-bit little endian. Use the 192 kbps `output/voiceover.mp3` working copy. A local Whisper transcription is optional.
+4. Only consider another paid take if a successful first take is clearly wrong or too long and authorization covers a second take. Fix the specific issue first. Use `--take2 too-long` or `--take2 clearly-wrong` exactly once. Do not retry on error. For timing-only issues prefer adjusting scenes and pauses. The helper keeps each original WAV.

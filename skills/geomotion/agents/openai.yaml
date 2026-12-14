@@ -1,0 +1,4 @@
+interface:
+  display_name: "GeoMotion"
+  short_description: "Turn a topic into a narrated 3D map video"
+  default_prompt: "Use $geomotion to make a 30-second vertical video about why the Strait of Gibraltar matters."
